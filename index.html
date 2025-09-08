@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+
+    <div id="main">
+        <h1 style="text-align: center;color: blueviolet; margin: 8px;font-size: 20px;">shadow Genrator</h1>
+
+        
+            <label for="x-offset">X-offset</label>
+            <input type="range" id="x-offset" min="-50" max="100" value="2">
+            
+            <label for="y-offset">y-offset</label>
+            <input type="range" id="y-offset" min="-50" max="100" value="2">
+           
+            <label for="blur-radius">blur-radius</label>
+            <input type="range" id="blur-radius" min="-50" max="100" value="2">
+           
+            <label for="blur-speards">blur-speards</label>
+            <input type="range" id="blur-speards" min="-50" max="100" value="2">
+           
+            <label for="Color">Color</label>
+            <input type="color" id="color" value="#000000">
+           
+            
+
+        
+        <input type="text" id="css-value" readonly>
+    </div>
+
+
+    <script>
+    
+
+       let main = document.getElementById("main")
+        let x = document.getElementById("x-offset")
+        let y = document.getElementById("y-offset")
+        let blurradius = document.getElementById("blur-radius")
+        let blurspeards = document.getElementById("blur-speards")
+        let color = document.getElementById("color")
+        let cssvalue = document.getElementById("css-value")
+
+        function shadow() {
+            const all = `${x.value}px ${y.value}px ${blurradius.value}px ${blurspeards.value}px  ${color.value}`;
+
+            cssvalue.value = all;
+            main.style.boxShadow = all; }
+            [x ,y ,blurradius ,blurspeards ,color].forEach(Element => {
+                Element.oninput = shadow;
+            }); 
+
+
+        
+    </script>
+</body>
+</html>
